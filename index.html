@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Selamat Ulang Tahun Juita! 🎂</title>
+    <meta name="description" content="Selamat Ulang Tahun Juita! Semoga hari spesialmu penuh kebahagiaan.">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Audio -->
+    <audio id="bgm" loop>
+        <source src="music.wav" type="audio/wav">
+    </audio>
+
+    <!-- Background Layers -->
+    <div id="bg-stars"></div>
+    <div id="bg-bubbles"></div>
+    <div id="balloon-container"></div>
+    <div id="confetti-container"></div>
+    <div id="emoji-rain-container"></div>
+
+    <!-- ========== OPENING SCREEN ========== -->
+    <div id="opening-screen" class="screen active">
+        <!-- Floating characters around the screen -->
+        <div class="open-float" style="top:8%;left:5%">🧸</div>
+        <div class="open-float" style="top:12%;right:8%">🌸</div>
+        <div class="open-float" style="bottom:15%;left:8%">🐱</div>
+        <div class="open-float" style="bottom:12%;right:6%">🎉</div>
+        <div class="open-float" style="top:40%;left:2%">🎈</div>
+        <div class="open-float" style="top:35%;right:3%">⭐</div>
+        <div class="open-float" style="top:65%;left:15%">🌈</div>
+        <div class="open-float" style="top:60%;right:12%">🎀</div>
+
+        <div class="open-card">
+            <div class="open-emojis">🎁✨💝✨🎁</div>
+            <h1 class="open-title font-pacifico">Halo,<br>Juita! 👋</h1>
+            <p class="open-subtitle">Ada sesuatu yang spesial untukmu~</p>
+            <button id="open-btn" class="open-btn">
+                <span class="btn-icon">🎁</span>
+                <span>Buka Hadiahku!</span>
+            </button>
+            <p class="open-hint">✨ Klik tombol di atas ✨</p>
+        </div>
+    </div>
+
+    <!-- ========== MAIN SCREEN ========== -->
+    <div id="main-screen" class="screen hidden">
+
+        <!-- Music Control -->
+        <div class="music-bar glass" id="music-bar">
+            <span class="music-note">🎵</span>
+            <button id="play-btn" class="music-btn">▶ Play</button>
+            <button id="pause-btn" class="music-btn hidden">⏸ Pause</button>
+            <span class="music-note">🎶</span>
+        </div>
+
+        <div class="main-content">
+
+            <!-- ===== HERO TITLE ===== -->
+            <section class="hero-section">
+                <div class="hero-badges">
+                    <span class="badge">🎂</span>
+                    <span class="badge" style="animation-delay:.3s">🎉</span>
+                    <span class="badge" style="animation-delay:.6s">🎈</span>
+                    <span class="badge" style="animation-delay:.9s">🌟</span>
+                    <span class="badge" style="animation-delay:1.2s">🎀</span>
+                </div>
+                <h1 class="hero-title font-pacifico" id="typing-title"></h1>
+                <div class="star-divider">⭐ ✨ 💫 ✨ ⭐</div>
+                <p class="hero-sub" id="subtitle">Semoga hari spesialmu dipenuhi kebahagiaan,<br>kesehatan, cinta, dan semua impianmu menjadi kenyataan 🌈</p>
+            </section>
+
+            <!-- ===== GREETING CARD ===== -->
+            <section class="card-section">
+                <div class="section-label">💌 Pesan Untukmu 💌</div>
+                <div class="greeting-card glass">
+                    <div class="card-deco top-left">🌸</div>
+                    <div class="card-deco top-right">✨</div>
+                    <div class="card-deco bottom-left">💫</div>
+                    <div class="card-deco bottom-right">🌸</div>
+                    <p class="greeting-line">Hai Juita... 🥰</p>
+                    <p class="greeting-line">Selamat ulang tahun yaa! 🎂🎉</p>
+                    <p class="greeting-line">Semoga panjang umur, sehat selalu, dimudahkan segala urusannya, sukses mengejar semua cita-cita, dan selalu dikelilingi orang-orang yang menyayangimu. 🌟</p>
+                    <p class="greeting-line">Semoga di usia yang baru ini semakin banyak tawa, kebahagiaan, dan pengalaman indah yang menghampirimu. 🌈</p>
+                    <p class="greeting-line">Jangan lupa selalu tersenyum karena senyummu membuat dunia menjadi lebih indah. 😊</p>
+                    <p class="greeting-sig font-pacifico">Happy Birthday Juita ❤️</p>
+                </div>
+            </section>
+
+            <!-- ===== CAKE ===== -->
+            <section class="cake-section">
+                <div class="section-label">🍰 Kue Untukmu 🍰</div>
+                <div class="cake-wrapper">
+                    <div class="cake-sparkles">
+                        <span class="sp sp1">✨</span>
+                        <span class="sp sp2">⭐</span>
+                        <span class="sp sp3">💫</span>
+                        <span class="sp sp4">✨</span>
+                    </div>
+                    <div class="cake">
+                        <!-- Candles -->
+                        <div class="candles-row">
+                            <div class="candle-wrap" id="candle1">
+                                <div class="flame" id="flame1"></div>
+                                <div class="candle-body pink-c"></div>
+                                <div class="smoke hidden" id="smoke1"></div>
+                            </div>
+                            <div class="candle-wrap" id="candle2">
+                                <div class="flame" id="flame2"></div>
+                                <div class="candle-body purple-c"></div>
+                                <div class="smoke hidden" id="smoke2"></div>
+                            </div>
+                            <div class="candle-wrap" id="candle3">
+                                <div class="flame" id="flame3"></div>
+                                <div class="candle-body blue-c"></div>
+                                <div class="smoke hidden" id="smoke3"></div>
+                            </div>
+                        </div>
+                        <!-- Cake layers -->
+                        <div class="layer top-layer">
+                            <div class="drip drip1"></div>
+                            <div class="drip drip2"></div>
+                            <div class="dot-row">
+                                <span>🍓</span><span>🫐</span><span>🍓</span>
+                            </div>
+                        </div>
+                        <div class="layer mid-layer">
+                            <div class="drip drip3"></div>
+                            <div class="drip drip4"></div>
+                            <div class="layer-text">Happy Birthday!</div>
+                        </div>
+                        <div class="layer bot-layer">
+                            <div class="drip drip5"></div>
+                            <div class="bot-deco">🌸 Juita 🌸</div>
+                        </div>
+                        <!-- Plate -->
+                        <div class="plate"></div>
+                    </div>
+                </div>
+                <button id="blow-btn" class="action-btn pulse-btn">
+                    💨 Tiup Lilin Yuk!
+                </button>
+                <div id="cake-wish" class="cake-wish hidden">
+                    <span class="wish-emoji">🎊</span>
+                    <span class="font-pacifico">Yeaayy!! Semoga semua harapanmu terkabul!</span>
+                    <span class="wish-emoji">🎊</span>
+                </div>
+            </section>
+
+            <!-- ===== BALLOON POP ===== -->
+            <section class="balloon-section">
+                <div class="section-label">🎈 Pop Balonnya! 🎈</div>
+                <p class="section-hint">Klik balon yang terbang untuk memecahkannya~</p>
+            </section>
+
+            <!-- ===== SURPRISE ===== -->
+            <section class="surprise-section">
+                <div class="section-label">💝 Ada Kejutan! 💝</div>
+                <button id="surprise-btn" class="action-btn surprise-btn">
+                    🎁 Klik Aku ❤️
+                </button>
+            </section>
+
+            <!-- ===== FLOATING CHARACTERS ===== -->
+            <div class="floaters">
+                <div class="floater f1">🧸</div>
+                <div class="floater f2">🐱</div>
+                <div class="floater f3">🐰</div>
+                <div class="floater f4">🐼</div>
+                <div class="floater f5">🐦</div>
+                <div class="floater f6">😊</div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <p class="font-pacifico">✨ Khusus untuk Juita ✨</p>
+            <div class="footer-emojis">❤️ 🌸 ⭐ 🌸 ❤️</div>
+        </footer>
+    </div>
+
+    <!-- ========== SURPRISE POPUP ========== -->
+    <div id="popup" class="popup-overlay hidden">
+        <div class="popup-box glass">
+            <div class="popup-top-emoji">💝</div>
+            <h2 class="font-pacifico">Juita, kamu spesial hari ini!</h2>
+            <p>Semoga selalu bahagia dan senyum terus yaa~ 😊</p>
+            <div id="big-heart" class="big-heart hidden">❤️</div>
+            <button id="close-popup" class="action-btn">Makasih! 😊</button>
+        </div>
+    </div>
+
+    <!-- Flash overlay -->
+    <div id="flash-overlay" class="hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
